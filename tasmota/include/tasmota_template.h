@@ -245,6 +245,7 @@ enum UserSelectablePins {
 #endif
   GPIO_CC1101_CS,                       // CC1101 SPI chip select
   GPIO_SPS30_TX, GPIO_SPS30_RX,         // Sensirion SPS30 Serial interface (SHDLC)
+  GPIO_ADXL345_SPICS,
   GPIO_SENSOR_END };
 
 // Error as warning to rethink GPIO usage with max 2045
@@ -531,6 +532,7 @@ const char kSensorNames[] PROGMEM =
 #endif
   D_SENSOR_CC1101_CS "|"
   D_SENSOR_SPS30_TX "|" D_SENSOR_SPS30_RX "|"
+  D_SENSOR_ADXL345_SPICS "|"
 ;
 
 const char kSensorNamesFixed[] PROGMEM =
@@ -1277,6 +1279,9 @@ const uint16_t kGpioNiceList[] PROGMEM = {
 #endif
 #ifdef USE_FLOWRATEMETER
   AGPIO(GPIO_FLOWRATEMETER_IN) + AGMAX(MAX_FLOWRATEMETER),  // Flow meter Pin
+#endif
+#ifdef USE_ADXL345
+  AGPIO(GPIO_ADXL345_SPICS),
 #endif
 
 #ifdef USE_SHIFT595
